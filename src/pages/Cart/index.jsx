@@ -1,11 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { toast } from 'react-toastify'
 import { useCart } from '../../contexts/CartContext'
-import { api } from '../../services/api'
 import { Container, Item, Quantity, Button, Total } from './styles'
 
 export function Cart() {
-  const { cartProducts, increaseProduct, decreaseProduct, clearCart } = useCart()
+  const { cartProducts, increaseProduct, decreaseProduct } = useCart()
   const navigate = useNavigate()
 
   const formatPrice = (price) =>
@@ -14,21 +12,7 @@ export function Cart() {
   const total = cartProducts.reduce(
     (acc, product) => acc + product.price * product.quantity, 0)
 
-  const submitOrder = async () => {
-    try {
-      await api.post('/orders', {
-        products: cartProducts.map((product) => ({
-          id: product.id,
-          quantity: product.quantity,
-        })),
-      })
-      toast.success('Pedido realizado com sucesso!')
-      clearCart()
-      navigate('/')
-    } catch {
-      toast.error('Erro ao finalizar o pedido')
-    }
-  }
+  const submitOrder = () => navigate('/checkout')
 
   return (
     <Container>

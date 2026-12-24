@@ -6,7 +6,7 @@ import { useCart } from '../../contexts/CartContext'
 import { api } from '../../services/api'
 import { Container, Form, Button } from './styles'
 
-const stripePromise = loadStripe('pk_test_51UpL4L15NJsxD7EPIexcWIX1YdF6BfB1i4QvjCaS6uSsB5jZOG7vWY8rcQcu1LySO4Re88fBtrycwCpRPBqHUHLt00f21auVAA')
+const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY)
 
 function CheckoutForm() {
   const stripe = useStripe()
